@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>moev × SIRIAI | 헤어케어 캠페인 지원</title>
+  <meta name="description" content="결정적 무드, 모에브 헤어케어 캠페인 크리에이터 지원 (Presented by SIRIAI)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1410;
+      --ink70: rgba(26,20,16,.7);
+      --ink50: rgba(26,20,16,.5);
+      --ink30: rgba(26,20,16,.3);
+      --ink10: rgba(26,20,16,.1);
+      --bg: #faf7f4;
+      --cream: #f5f0eb;
+      --card: #fdfbf9;
+      --border: #e8e0d6;
+      --accent: #8b5e3c;
+      --accent-light: rgba(139,94,60,.12);
+      --accent-hover: #6e4a2e;
+      --gold: #c4a882;
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-pill: 100px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Progress ── */
+    .progress-bar-wrap {
+      position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+      background: var(--border); z-index: 200;
+    }
+    .progress-bar {
+      height: 100%; background: var(--accent);
+      width: 0%; transition: width 0.4s ease;
+    }
+
+    /* ── Header ── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(250,247,244,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .h-logo {
+      font-family: var(--font-serif);
+      font-size: 20px; font-weight: 400;
+      letter-spacing: 0.12em; color: var(--ink);
+      text-transform: lowercase;
+    }
+    .h-divider { width: 1px; height: 16px; background: var(--border); }
+    .h-sub {
+      font-size: 11px; color: var(--ink50);
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative; overflow: hidden;
+      min-height: 400px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--ink);
+      text-align: center;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      background-image: url('https://ecimg.cafe24img.com/pg1281b45507968078/moev2024/web/upload/NNEditor/20240910/e5e7c308d06382e916b0acc2f9ffb597.jpg');
+      background-size: cover; background-position: center 20%;
+      opacity: 0.45;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: rgba(26,20,16,0.55);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 56px 28px 52px;
+      max-width: 600px; margin: 0 auto; width: 100%;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(196,168,130,.4);
+      border-radius: var(--radius-pill);
+      padding: 4px 14px; margin-bottom: 22px;
+    }
+    .hero-slogan {
+      font-family: var(--font-serif);
+      font-size: clamp(13px,3vw,16px);
+      font-weight: 300; color: rgba(255,255,255,.6);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      font-style: italic;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px,6vw,46px);
+      font-weight: 400; color: #fff;
+      line-height: 1.15; letter-spacing: 0.06em;
+      margin-bottom: 24px;
+      text-transform: lowercase;
+    }
+    .hero-divider {
+      width: 32px; height: 1px;
+      background: rgba(196,168,130,.5);
+      margin: 0 auto 22px;
+    }
+    .hero-desc {
+      font-size: 14px; color: rgba(255,255,255,.65);
+      line-height: 1.9;
+    }
+    .hero-desc strong { color: rgba(255,255,255,.9); font-weight: 500; }
+
+    /* ── Product Image Grid (inside reward section) ── */
+    .product-img-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+    }
+    @media(max-width:480px) { .product-img-grid { grid-template-columns: repeat(3, 1fr); } }
+    .product-img-cell {
+      aspect-ratio: 1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .product-img-cell img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── Layout ── */
+    .wrap { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 44px 0; }
+    .section-label {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 22px; font-weight: 400;
+      color: var(--ink); margin-bottom: 22px;
+      letter-spacing: 0.01em;
+    }
+    hr.divider { border: none; border-top: 1px solid var(--border); }
+
+    /* ── Info Grid ── */
+    .info-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin-bottom: 24px;
+    }
+    @media(max-width:480px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-cell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .info-cell-label {
+      font-size: 10px; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--ink30); margin-bottom: 4px;
+    }
+    .info-cell-value { font-size: 14px; color: var(--ink); }
+    .info-cell-sub { font-size: 12px; color: var(--ink50); margin-top: 2px; }
+
+    /* ── Product Card ── */
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 22px 18px;
+      margin-bottom: 12px;
+    }
+    .product-card-title {
+      font-family: var(--font-serif);
+      font-size: 17px; font-weight: 400;
+      color: var(--ink); margin-bottom: 6px;
+    }
+    .product-list {
+      list-style: none; display: flex;
+      flex-direction: column; gap: 4px;
+    }
+    .product-list li {
+      font-size: 13px; color: var(--ink70);
+      padding-left: 14px; position: relative;
+    }
+    .product-list li::before {
+      content: '·'; position: absolute; left: 3px;
+      color: var(--accent); font-size: 16px; line-height: 1.35;
+    }
+    .product-value {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px; color: var(--accent);
+      background: var(--accent-light);
+      border-radius: var(--radius-pill);
+      padding: 3px 12px;
+    }
+
+    /* ── Guide Button ── */
+    .guide-btn {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 14px 18px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-family: var(--font-sans); font-size: 13px;
+      color: var(--ink70); cursor: pointer;
+      transition: border-color .15s, background .15s;
+      text-align: left;
+    }
+    .guide-btn:hover { border-color: var(--accent); background: var(--accent-light); }
+    .guide-btn-icon { font-size: 16px; flex-shrink: 0; }
+    .guide-btn-label { flex: 1; font-weight: 500; color: var(--ink); }
+    .guide-btn-arrow { font-size: 12px; opacity: .4; }
+
+    /* ── Cond List ── */
+    .cond-list { display: flex; flex-direction: column; gap: 8px; }
+    .cond-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .cond-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .cond-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+    .cond-desc { font-size: 13px; color: var(--ink70); line-height: 1.6; }
+
+    /* ── Process ── */
+    .proc-list { display: flex; flex-direction: column; }
+    .proc-item { display: flex; gap: 14px; align-items: flex-start; }
+    .proc-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+    .proc-dot {
+      width: 28px; height: 28px; border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 500; color: var(--accent);
+      background: var(--card);
+    }
+    .proc-line {
+      width: 1px; flex: 1; min-height: 20px;
+      background: var(--border); margin-top: 4px;
+    }
+    .proc-item:last-child .proc-line { display: none; }
+    .proc-body { padding-bottom: 22px; flex: 1; }
+    .proc-title { font-size: 14px; font-weight: 500; color: var(--ink); padding-top: 4px; margin-bottom: 3px; }
+    .proc-desc { font-size: 13px; color: var(--ink70); line-height: 1.6; }
+
+    /* ── Caution ── */
+    .caution-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px;
+    }
+    .caution-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .caution-list li {
+      font-size: 13px; color: var(--ink70); line-height: 1.65;
+      padding-left: 18px; position: relative;
+    }
+    .caution-list li::before {
+      content: '·'; position: absolute; left: 5px;
+      color: var(--accent); font-size: 16px; line-height: 1.45;
+    }
+
+    /* ── Reference ── */
+    .ref-grid {
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 10px;
+    }
+    @media(max-width:400px) { .ref-grid { grid-template-columns: 1fr; } }
+    .ref-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      text-decoration: none; color: var(--ink);
+      font-size: 13px; transition: border-color .15s;
+    }
+    .ref-link:hover { border-color: var(--accent); }
+    .ref-link span { opacity: .5; font-size: 16px; }
+
+    /* ── Form ── */
+    .form-area { padding: 44px 0 64px; }
+    .form-sub { font-size: 13px; color: var(--ink50); margin-bottom: 28px; line-height: 1.7; }
+    .steps-nav {
+      display: flex; align-items: center;
+      margin-bottom: 30px;
+    }
+    .step-indicator { display: flex; align-items: center; gap: 8px; flex: 1; }
+    .step-indicator:not(:last-child)::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 500; flex-shrink: 0;
+      border: 1.5px solid var(--border); color: var(--ink50);
+      background: var(--card);
+      transition: background .2s, border-color .2s, color .2s;
+    }
+    .step-indicator.active .step-num { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .step-indicator.done .step-num { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .step-label { font-size: 11px; color: var(--ink50); }
+    .step-indicator.active .step-label { color: var(--accent); font-weight: 500; }
+    .step-indicator.done .step-label { color: var(--gold); }
+
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+
+    .field-group { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media(max-width:480px) { .field-row { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 500; color: var(--ink); }
+    .field label .req { color: var(--accent); margin-left: 2px; }
+    .field label .opt { font-size: 11px; color: var(--ink30); margin-left: 4px; font-weight: 400; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff; color: var(--ink);
+      font-family: var(--font-sans); font-size: 14px;
+      line-height: 1.5;
+      transition: border-color .15s, box-shadow .15s;
+      appearance: none; -webkit-appearance: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(139,94,60,.12);
+    }
+    .field input::placeholder, .field textarea::placeholder { color: var(--ink30); }
+    .field select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c4a882' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+      padding-right: 36px; cursor: pointer;
+    }
+
+    /* Consent */
+    .consent-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px 14px; margin-bottom: 20px;
+    }
+    .consent-title { font-size: 12px; font-weight: 500; color: var(--ink70); margin-bottom: 10px; letter-spacing: .04em; }
+    .consent-items {
+      list-style: none; display: flex; flex-direction: column; gap: 6px;
+      margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .consent-items li {
+      font-size: 13px; color: var(--ink70); padding-left: 16px; position: relative; line-height: 1.6;
+    }
+    .consent-items li::before { content: '·'; position: absolute; left: 4px; color: var(--gold); font-size: 16px; line-height: 1.45; }
+    .consent-checks { display: flex; flex-direction: column; gap: 10px; }
+    .check-label { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+    .check-label input[type="checkbox"] {
+      width: 18px; height: 18px; min-width: 18px;
+      border: 1.5px solid var(--border); border-radius: 4px;
+      appearance: none; -webkit-appearance: none;
+      background: #fff; cursor: pointer; margin-top: 1px;
+      transition: background .15s, border-color .15s; position: relative;
+    }
+    .check-label input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+    .check-label input[type="checkbox"]:checked::after {
+      content: ''; position: absolute; top: 3px; left: 5px;
+      width: 6px; height: 9px; border: 2px solid #fff;
+      border-top: none; border-left: none; transform: rotate(45deg);
+    }
+    .check-text { font-size: 13px; color: var(--ink); line-height: 1.6; }
+    .check-opt { font-size: 11px; color: var(--ink30); margin-left: 4px; }
+
+    .form-nav { display: flex; gap: 10px; align-items: center; margin-top: 24px; }
+    .btn-back {
+      padding: 12px 22px; border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill); background: transparent;
+      color: var(--ink70); font-family: var(--font-sans); font-size: 14px;
+      cursor: pointer; min-height: 44px;
+      transition: border-color .15s, color .15s;
+    }
+    .btn-back:hover { border-color: var(--gold); color: var(--ink); }
+    .btn-next, .btn-submit {
+      flex: 1; padding: 13px 24px;
+      background: var(--accent); color: #fff;
+      border: none; border-radius: var(--radius-pill);
+      font-family: var(--font-sans); font-size: 14px; font-weight: 500;
+      cursor: pointer; min-height: 44px; letter-spacing: .03em;
+      transition: background .15s, transform .1s, box-shadow .15s;
+    }
+    .btn-next:hover, .btn-submit:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 4px 16px rgba(139,94,60,.25);
+    }
+    .btn-next:active, .btn-submit:active { transform: scale(0.98); }
+    .btn-next:disabled, .btn-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+    /* ── Success ── */
+    #success {
+      display: none; min-height: 60vh;
+      align-items: center; justify-content: center; padding: 64px 20px;
+    }
+    .success-inner { text-align: center; max-width: 440px; margin: 0 auto; }
+    .success-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--cream); border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 22px; font-size: 26px;
+    }
+    .s-title {
+      font-family: var(--font-serif);
+      font-size: 24px; font-weight: 400; color: var(--ink);
+      margin-bottom: 14px; line-height: 1.4;
+    }
+    .s-body { font-size: 14px; color: var(--ink70); white-space: pre-line; line-height: 1.85; }
+
+    /* ── Bottom Sheet ── */
+    .sheet-backdrop {
+      display: none; position: fixed; inset: 0;
+      background: rgba(26,20,16,.5); z-index: 400;
+      backdrop-filter: blur(4px);
+      animation: fadeIn .2s ease;
+    }
+    .sheet-backdrop.open { display: flex; align-items: flex-end; justify-content: center; }
+    .sheet {
+      background: #fff; border-radius: 20px 20px 0 0;
+      width: 100%; max-width: 680px;
+      max-height: 82vh; overflow-y: auto;
+      padding: 0 0 40px;
+      animation: slideUp .3s cubic-bezier(.16,1,.3,1);
+    }
+    .sheet-handle {
+      display: flex; justify-content: center; padding: 14px 0 10px;
+    }
+    .sheet-handle::after {
+      content: ''; width: 36px; height: 4px;
+      border-radius: 2px; background: var(--border);
+    }
+    .sheet-header {
+      padding: 0 24px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sheet-title { font-family: var(--font-serif); font-size: 20px; font-weight: 400; color: var(--ink); }
+    .sheet-sub { font-size: 12px; color: var(--ink50); margin-top: 4px; }
+    .sheet-body { padding: 20px 24px 0; }
+    .sheet-close {
+      position: absolute; top: 18px; right: 18px;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: none; background: var(--cream); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: var(--ink70);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--card); border-top: 1px solid var(--border);
+      padding: 24px 20px;
+    }
+    footer .wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+    .f-brand { font-family: var(--font-serif); font-size: 14px; color: var(--ink); font-weight: 400; letter-spacing: .06em; }
+    .f-note { font-size: 11px; color: var(--ink30); line-height: 1.6; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <!-- Header -->
+  <header>
+    <span class="h-logo">moev</span>
+    <div class="h-divider"></div>
+    <span class="h-sub">Creator Campaign · SIRIAI</span>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">SIRIAI × moev · Campaign 2026</p>
+      <p class="hero-slogan">"결을 정돈해 고급스러운 분위기를 완성하는"</p>
+      <h1>moev</h1>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">
+        모에브 헤어케어 캠페인 크리에이터를 모집합니다.<br>
+        <strong>아래 내용을 확인하신 후 신청서를 작성해주세요.</strong>
+      </p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- 캠페인 개요 -->
+  <section aria-labelledby="overview-title">
+    <div class="wrap">
+      <p class="section-label">Campaign Overview</p>
+      <h2 class="section-title" id="overview-title">캠페인 개요</h2>
+      <div class="info-grid" role="list">
+        <div class="info-cell" role="listitem">
+          <p class="info-cell-label">브랜드</p>
+          <p class="info-cell-value">moev (@moev_official)</p>
+          <p class="info-cell-sub">결정적 무드, 모에브</p>
+        </div>
+        <div class="info-cell" role="listitem">
+          <p class="info-cell-label">테마</p>
+          <p class="info-cell-value">정수리 뿌리볼륨 UP</p>
+          <p class="info-cell-sub">볼륨 한 끗으로 고급스러워지는 법</p>
+        </div>
+        <div class="info-cell" role="listitem">
+          <p class="info-cell-label">콘텐츠 형식</p>
+          <p class="info-cell-value">인스타그램 릴스</p>
+          <p class="info-cell-sub">공동작업자 + 오리지널 오디오 필수</p>
+        </div>
+        <div class="info-cell" role="listitem">
+          <p class="info-cell-label">업로드 일정</p>
+          <p class="info-cell-value">26년 4월 3주차</p>
+          <p class="info-cell-sub">기간 내 미이행 시 고료 제외</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 제공 혜택 -->
+  <section aria-labelledby="reward-title">
+    <div class="wrap">
+      <p class="section-label">Reward</p>
+      <h2 class="section-title" id="reward-title">제공 혜택</h2>
+      <div class="product-card">
+        <p class="product-card-title">모에브 아누카틴 헤어케어 5종 세트</p>
+        <ul class="product-list">
+          <li>아누카틴 샴푸</li>
+          <li>아누카틴 워터 트리트먼트</li>
+          <li>아누카틴 무실리콘 트리트먼트</li>
+          <li>아누카틴 헤어 오일 에센스</li>
+          <li>아누카틴 헤어 토닉</li>
+        </ul>
+        <span class="product-value">15만원 상당 제품 제공</span>
+        <div class="product-img-grid" aria-label="제품 이미지">
+          <div class="product-img-cell"><img src="https://ecimg.cafe24img.com/pg1281b45507968078/moev2024/web/product/medium/20260130/b21aeb5981d0e60b0b1eb70c3efdc568.jpg" alt="샴푸" loading="lazy"></div>
+          <div class="product-img-cell"><img src="https://ecimg.cafe24img.com/pg1281b45507968078/moev2024/web/product/medium/20260119/091b94a1c9edf7e2dfc6bb77d3ca5167.jpg" alt="워터 트리트먼트" loading="lazy"></div>
+          <div class="product-img-cell"><img src="https://ecimg.cafe24img.com/pg1281b45507968078/moev2024/web/product/medium/20250502/f3914fe43397d2bfea04c1dd72600a63.jpg" alt="트리트먼트" loading="lazy"></div>
+          <div class="product-img-cell"><img src="https://ecimg.cafe24img.com/pg1281b45507968078/moev2024/web/product/medium/20260120/f4f06ec2b44ee2af894855593e1fecb0.jpg" alt="에센스" loading="lazy"></div>
+          <div class="product-img-cell"><img src="https://ecimg.cafe24img.com/pg1281b45507968078/moev2024/web/product/medium/20260120/2476f04f8e8da2e93810952e975b9787.jpg" alt="토닉" loading="lazy"></div>
+        </div>
+      </div>
+      <div class="product-card" style="margin-top:10px;">
+        <p class="product-card-title">원고료</p>
+        <ul class="product-list">
+          <li>150,000원 (전원 지급)</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:18px;">
+        <button class="guide-btn" onclick="openSheet('guide-sheet')">
+          <span class="guide-btn-icon">📋</span>
+          <span class="guide-btn-label">캠페인 가이드 상세 보기</span>
+          <span class="guide-btn-arrow">›</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 콘텐츠 가이드라인 -->
+  <section aria-labelledby="cond-title">
+    <div class="wrap">
+      <p class="section-label">Content Guidelines</p>
+      <h2 class="section-title" id="cond-title">콘텐츠 가이드라인</h2>
+      <div class="cond-list" role="list">
+        <div class="cond-row" role="listitem">
+          <div class="cond-icon">📱</div>
+          <div>
+            <div class="cond-title">플랫폼</div>
+            <div class="cond-desc">인스타그램 릴스</div>
+          </div>
+        </div>
+        <div class="cond-row" role="listitem">
+          <div class="cond-icon">🎬</div>
+          <div>
+            <div class="cond-title">콘텐츠 주제</div>
+            <div class="cond-desc">정수리 뿌리볼륨 UP — 볼륨 한 끗 차이로 고급스러워지는 헤어케어 루틴</div>
+          </div>
+        </div>
+        <div class="cond-row" role="listitem">
+          <div class="cond-icon">🎵</div>
+          <div>
+            <div class="cond-title">오리지널 오디오</div>
+            <div class="cond-desc">브랜드 오리지널 오디오 사용 필수 (업로드 시 안내)</div>
+          </div>
+        </div>
+        <div class="cond-row" role="listitem">
+          <div class="cond-icon">🤝</div>
+          <div>
+            <div class="cond-title">공동작업자 설정</div>
+            <div class="cond-desc">업로드 후 @moev_official 공동작업자 초대 필수</div>
+          </div>
+        </div>
+        <div class="cond-row" role="listitem">
+          <div class="cond-icon">#️⃣</div>
+          <div>
+            <div class="cond-title">협찬 표기</div>
+            <div class="cond-desc">캡션 내 #광고 또는 #협찬 포함 (광고법 준수)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 레퍼런스 -->
+  <section aria-labelledby="ref-title">
+    <div class="wrap">
+      <p class="section-label">Reference</p>
+      <h2 class="section-title" id="ref-title">레퍼런스 콘텐츠</h2>
+      <div class="ref-grid">
+        <a class="ref-link" href="https://www.instagram.com/p/DK1SaScvo7W/" target="_blank" rel="noopener">
+          <span>▶</span> 레퍼런스 1
+        </a>
+        <a class="ref-link" href="https://www.instagram.com/p/DG0Gm_USqLp/" target="_blank" rel="noopener">
+          <span>▶</span> 레퍼런스 2
+        </a>
+        <a class="ref-link" href="https://www.instagram.com/p/DAaza4lSW-2/" target="_blank" rel="noopener">
+          <span>▶</span> 레퍼런스 3
+        </a>
+        <a class="ref-link" href="https://www.instagram.com/p/DWQ4rv8E9Iq/" target="_blank" rel="noopener">
+          <span>▶</span> 레퍼런스 4
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 진행 프로세스 -->
+  <section aria-labelledby="proc-title">
+    <div class="wrap">
+      <p class="section-label">Process</p>
+      <h2 class="section-title" id="proc-title">진행 프로세스</h2>
+      <div class="proc-list" role="list">
+        <div class="proc-item" role="listitem">
+          <div class="proc-left"><div class="proc-dot">1</div><div class="proc-line"></div></div>
+          <div class="proc-body">
+            <div class="proc-title">폼 작성 및 지원</div>
+            <div class="proc-desc">아래 신청 폼을 작성해 주세요.</div>
+          </div>
+        </div>
+        <div class="proc-item" role="listitem">
+          <div class="proc-left"><div class="proc-dot">2</div><div class="proc-line"></div></div>
+          <div class="proc-body">
+            <div class="proc-title">브랜드 선정</div>
+            <div class="proc-desc">브랜드에서 개별 검토 후 선정된 분께 담당자가 연락드립니다.</div>
+          </div>
+        </div>
+        <div class="proc-item" role="listitem">
+          <div class="proc-left"><div class="proc-dot">3</div><div class="proc-line"></div></div>
+          <div class="proc-body">
+            <div class="proc-title">제품 발송</div>
+            <div class="proc-desc">선정 확정 후 모에브 5종 세트를 배송해 드립니다.</div>
+          </div>
+        </div>
+        <div class="proc-item" role="listitem">
+          <div class="proc-left"><div class="proc-dot">4</div><div class="proc-line"></div></div>
+          <div class="proc-body">
+            <div class="proc-title">콘텐츠 제작 및 업로드</div>
+            <div class="proc-desc">4월 3주차 내 릴스 업로드 → 공동작업자 초대 + 링크 공유</div>
+          </div>
+        </div>
+        <div class="proc-item" role="listitem">
+          <div class="proc-left"><div class="proc-dot">5</div><div class="proc-line"></div></div>
+          <div class="proc-body">
+            <div class="proc-title">원고료 지급</div>
+            <div class="proc-desc">업로드 확인 후 고료 150,000원 지급</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- 주의사항 -->
+  <section aria-labelledby="caution-title">
+    <div class="wrap">
+      <p class="section-label">Cautions</p>
+      <h2 class="section-title" id="caution-title">주의사항</h2>
+      <div class="caution-box">
+        <ul class="caution-list">
+          <li>지원 후 브랜드 측 검토를 통해 개별 선정이 진행되며, 지원한다고 해서 자동 선정되지 않습니다.</li>
+          <li>선정된 분께는 남겨주신 연락처로 담당자가 직접 연락드립니다.</li>
+          <li>4월 3주차 업로드 기간 내 미이행 시 원고료 지급에서 제외됩니다.</li>
+          <li>공동작업자 설정 및 오리지널 오디오 사용은 필수 조건입니다.</li>
+          <li>협찬 표기(#광고 또는 #협찬)는 광고법 준수를 위한 필수 항목입니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- Form -->
+  <main id="form-area" class="form-area">
+    <div class="wrap">
+      <p class="section-label">Application</p>
+      <h2 class="section-title">신청 폼</h2>
+      <p class="form-sub">작성 완료 후 브랜드에서 검토하여, 선정된 분께 담당자가 개별 연락드립니다.</p>
+
+      <nav aria-label="폼 단계" class="steps-nav">
+        <div class="step-indicator active" id="step-nav-1" aria-current="step">
+          <span class="step-num">1</span>
+          <span class="step-label">계정 정보</span>
+        </div>
+        <div class="step-indicator" id="step-nav-2">
+          <span class="step-num">2</span>
+          <span class="step-label">배송 정보</span>
+        </div>
+        <div class="step-indicator" id="step-nav-3">
+          <span class="step-num">3</span>
+          <span class="step-label">동의 및 제출</span>
+        </div>
+      </nav>
+
+      <form id="invite-form" novalidate>
+
+        <!-- Step 1 -->
+        <div class="step-panel active" id="step-1">
+          <div class="field-group">
+            <div class="field">
+              <label for="f-name">이름 / 활동명<span class="req">*</span></label>
+              <input type="text" id="f-name" name="name" required placeholder="예) 홍길동, @username">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-phone">전화번호<span class="req">*</span></label>
+                <input type="tel" id="f-phone" name="phone" required placeholder="010-0000-0000" inputmode="tel">
+              </div>
+              <div class="field">
+                <label for="f-kakao">카카오톡 ID<span class="opt">(선택)</span></label>
+                <input type="text" id="f-kakao" name="kakao" autocomplete="off" placeholder="kakao_id">
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-ig">인스타그램 URL<span class="req">*</span></label>
+              <input type="url" id="f-ig" name="instagram" required placeholder="https://instagram.com/username" inputmode="url">
+            </div>
+            <div class="field">
+              <label for="f-other">기타 플랫폼<span class="opt">(선택)</span></label>
+              <input type="text" id="f-other" name="other" placeholder="유튜브, 틱톡, 블로그 등 채널 URL">
+            </div>
+          </div>
+          <div class="form-nav">
+            <button type="button" class="btn-next" onclick="goStep(2)">다음 단계</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-panel" id="step-2">
+          <div class="field-group">
+            <div class="field">
+              <label for="f-address">배송지 주소<span class="req">*</span></label>
+              <textarea id="f-address" name="address" required placeholder="도로명 주소 및 상세 주소 (동/호수 포함)를 한 줄로 입력해주세요." rows="3" style="resize:none; padding:12px;"></textarea>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button type="button" class="btn-back" onclick="goStep(1)">이전</button>
+            <button type="button" class="btn-next" onclick="goStep(3)">다음 단계</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-panel" id="step-3">
+          <div class="consent-box">
+            <p class="consent-title">캠페인 참여 동의 항목</p>
+            <ul class="consent-items">
+              <li>선정 후 4월 3주차 내 인스타그램 릴스를 업로드합니다.</li>
+              <li>@moev_official 공동작업자 초대 및 오리지널 오디오 사용에 동의합니다.</li>
+              <li>협찬 표기(#광고 또는 #협찬)를 캡션에 포함합니다.</li>
+              <li>수집된 개인정보는 이번 캠페인 운영 목적 외에 활용되지 않습니다.</li>
+            </ul>
+            <div class="consent-checks">
+              <label class="check-label" for="consent-main">
+                <input type="checkbox" id="consent-main" name="consent-main" required>
+                <span class="check-text">위 내용을 확인했으며 캠페인 진행에 동의합니다.</span>
+              </label>
+              <label class="check-label" for="consent-future">
+                <input type="checkbox" id="consent-future" name="consent-future">
+                <span class="check-text">향후 SIRIAI 파트너 브랜드 캠페인 제안을 우선 받겠습니다.<span class="check-opt">(선택)</span></span>
+              </label>
+            </div>
+          </div>
+          <div class="form-nav">
+            <button type="button" class="btn-back" onclick="goStep(2)">이전</button>
+            <button type="button" class="btn-submit" onclick="submitForm()">신청 완료</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- Success -->
+  <section id="success" aria-live="polite">
+    <div class="wrap">
+      <div class="success-inner">
+        <div class="success-icon">✦</div>
+        <h2 class="s-title">신청이 완료되었습니다</h2>
+        <p class="s-body">작성해주신 내용을 검토하겠습니다.
+선정된 분께는 남겨주신 연락처로
+담당자가 개별 연락드립니다.
+
+더 잘 맞는 협업으로도 언제든 함께할 수 있어요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guide Bottom Sheet -->
+  <div class="sheet-backdrop" id="guide-sheet" role="dialog" aria-modal="true" aria-label="캠페인 가이드" onclick="closeSheetOnBackdrop(event,'guide-sheet')">
+    <div class="sheet" style="position:relative;">
+      <button class="sheet-close" onclick="closeSheet('guide-sheet')" aria-label="닫기">✕</button>
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <p class="sheet-title">캠페인 가이드</p>
+        <p class="sheet-sub">moev × SIRIAI · 2026년 4월</p>
+      </div>
+      <div class="sheet-body">
+        <div class="cond-list">
+          <div class="cond-row">
+            <div class="cond-icon">🎯</div>
+            <div>
+              <div class="cond-title">타겟 테마</div>
+              <div class="cond-desc">정수리 뿌리볼륨 UP — 볼륨 한 끗 차이로 달라지는 고급스러운 헤어스타일</div>
+            </div>
+          </div>
+          <div class="cond-row">
+            <div class="cond-icon">👩‍💼</div>
+            <div>
+              <div class="cond-title">타겟 오디언스</div>
+              <div class="cond-desc">35~44세 워킹맘 / 아나운서·전문직 분위기의 세련된 무드</div>
+            </div>
+          </div>
+          <div class="cond-row">
+            <div class="cond-icon">💡</div>
+            <div>
+              <div class="cond-title">콘텐츠 방향</div>
+              <div class="cond-desc">바쁜 일상 속 빠르고 간편하게 완성하는 볼륨감 있는 헤어루틴 연출. 제품 5종의 사용법을 자연스럽게 녹여내는 방식으로 제작</div>
+            </div>
+          </div>
+          <div class="cond-row">
+            <div class="cond-icon">✅</div>
+            <div>
+              <div class="cond-title">필수 조건 요약</div>
+              <div class="cond-desc">릴스 업로드 · 오리지널 오디오 · 공동작업자(@moev_official) · #광고 또는 #협찬 캡션 포함</div>
+            </div>
+          </div>
+          <div class="cond-row">
+            <div class="cond-icon">📦</div>
+            <div>
+              <div class="cond-title">제공 제품</div>
+              <div class="cond-desc">샴푸 · 워터트리트먼트 · 트리트먼트 · 에센스 · 토닉 (15만원 상당) + 원고료 150,000원</div>
+            </div>
+          </div>
+          <div class="cond-row">
+            <div class="cond-icon">📅</div>
+            <div>
+              <div class="cond-title">업로드 일정</div>
+              <div class="cond-desc">2026년 4월 3주차 (기간 내 미이행 시 고료 제외)</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:20px; padding:14px 16px; background:var(--cream); border-radius:var(--radius-sm); font-size:13px; color:var(--ink70); line-height:1.7;">
+          더 자세한 콘텐츠 가이드는 선정 후 담당자가 별도로 안내드립니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrap">
+      <span class="f-brand">moev × SIRIAI</span>
+      <span class="f-note">본 페이지는 초대된 크리에이터에게만 공유됩니다.<br>캠페인 문의: 시리아이 콘텐츠팀 | <a href="https://featpaper.com/v/7jqtPGf2" target="_blank" rel="noopener">포트폴리오 보기</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxPJJJwvEDn4spklBP7RVU5HiznKUHsuokF3s8JNVjz4pD-scYTM1gBxR_Nica-FMtCfg/exec';
+    const CAMPAIGN = 'moev 헤어케어 캠페인 2026';
+    const TIER = 'premium'; // 고료 150,000원 대상
+
+    /* ── Bottom Sheet ── */
+    function openSheet(id) {
+      const el = document.getElementById(id);
+      el.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSheet(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function closeSheetOnBackdrop(e, id) {
+      if (e.target === document.getElementById(id)) closeSheet(id);
+    }
+
+    /* ── Step Navigation ── */
+    let currentStep = 1;
+
+    function setStepNav(n) {
+      [1, 2, 3].forEach(i => {
+        const nav = document.getElementById('step-nav-' + i);
+        nav.classList.remove('active', 'done');
+        if (i < n) nav.classList.add('done');
+        else if (i === n) { nav.classList.add('active'); nav.setAttribute('aria-current', 'step'); }
+        else nav.removeAttribute('aria-current');
+      });
+      const pct = { 1: 15, 2: 50, 3: 85 };
+      document.getElementById('progressBar').style.width = (pct[n] || 15) + '%';
+    }
+
+    function showStep(n) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById('step-' + i).classList.toggle('active', i === n);
+      });
+      setStepNav(n);
+      currentStep = n;
+      document.getElementById('form-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function validateStep1() {
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const ig = document.getElementById('f-ig').value.trim();
+      if (!name) { alert('이름 또는 활동명을 입력해주세요.'); document.getElementById('f-name').focus(); return false; }
+      if (!phone) { alert('전화번호를 입력해주세요.'); document.getElementById('f-phone').focus(); return false; }
+      if (!ig) { alert('인스타그램 URL을 입력해주세요.'); document.getElementById('f-ig').focus(); return false; }
+      return true;
+    }
+
+    function validateStep2() {
+      const address = document.getElementById('f-address').value.trim();
+      if (!address) { alert('배송지 주소를 입력해주세요.'); document.getElementById('f-address').focus(); return false; }
+      return true;
+    }
+
+    function goStep(n) {
+      if (n === 2 && currentStep === 1 && !validateStep1()) return;
+      if (n === 3 && currentStep === 2 && !validateStep2()) return;
+      showStep(n);
+    }
+
+    /* ── Submit ── */
+    async function submitForm() {
+      if (!document.getElementById('consent-main').checked) {
+        alert('필수 동의 항목을 확인해주세요.');
+        document.getElementById('consent-main').focus();
+        return;
+      }
+      const btn = document.querySelector('.btn-submit');
+      btn.disabled = true;
+      btn.innerText = '제출 중...';
+
+      const data = {
+        campaign: CAMPAIGN,
+        name: document.getElementById('f-name').value,
+        phone: document.getElementById('f-phone').value,
+        kakao: document.getElementById('f-kakao').value,
+        instagram: document.getElementById('f-ig').value,
+        other: document.getElementById('f-other').value,
+        address: document.getElementById('f-address').value,
+        futureConsent: document.getElementById('consent-future').checked ? 'Y' : 'N',
+        tier: TIER,
+        timestamp: new Date().toISOString(),
+      };
+
+      try {
+        await fetch(SHEET_ENDPOINT, { method: 'POST', body: JSON.stringify(data) });
+      } catch (e) {}
+
+      document.getElementById('progressBar').style.width = '100%';
+      document.getElementById('form-area').style.display = 'none';
+      const successEl = document.getElementById('success');
+      successEl.style.display = 'flex';
+      successEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body>
+</html>
